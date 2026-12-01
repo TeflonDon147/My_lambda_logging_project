@@ -1,4 +1,4 @@
-resource "aws_s3_bucket" "bucket" {
+resource "aws_s3_bucket" "teflon" {
   bucket        = lower("${random_pet.pet-name.id}-${random_integer.int.result}")
   force_destroy = true
 
@@ -18,7 +18,7 @@ resource "random_integer" "int" {
 }
 
 resource "aws_s3_bucket_versioning" "example" {
-  bucket = aws_s3_bucket.bucket.id
+  bucket = aws_s3_bucket.teflon.id
 
   versioning_configuration {
     status = "Enabled"
@@ -26,12 +26,12 @@ resource "aws_s3_bucket_versioning" "example" {
 }
 
 resource "aws_s3_bucket_notification" "bucket_notification" {
-  bucket = aws_s3_bucket.bucket.id
+  bucket = aws_s3_bucket.teflon.id
 
   queue {
     queue_arn     = aws_sqs_queue.cc_queue.arn
     events = ["s3:ObjectCreated:*", "s3:ObjectRemoved:*"]
-    filter_suffix = ".log"
+    #filter_suffix = ".log"
   }
 
   depends_on = [

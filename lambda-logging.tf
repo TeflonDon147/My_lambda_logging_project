@@ -152,7 +152,7 @@ data "aws_iam_policy_document" "cc_sqs" {
       variable = "aws:SourceArn"
 
       values = [
-        aws_s3_bucket.bucket.arn
+        aws_s3_bucket.teflon.arn
       ]
     }
 
